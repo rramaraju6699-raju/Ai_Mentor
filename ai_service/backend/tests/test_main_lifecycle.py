@@ -68,6 +68,7 @@ def test_database_closes_even_if_shutdown_wait_fails():
         events = []
 
         async def failing_wait(**kwargs):
+            assert main.job_tracker.shutting_down is True
             events.append("wait")
             raise RuntimeError("Simulated shutdown failure")
 
